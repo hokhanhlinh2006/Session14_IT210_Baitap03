@@ -1,0 +1,10 @@
+Phần 1: Báo cáo phân tích và thiết kế giải pháp
+Phân tích bài toán (I/O): Định nghĩa rõ dữ liệu đầu vào (Input) và kết quả mong đợi (Output)
+Đề xuất giải pháp: Trình bày ý tưởng để ngăn chặn việc bán lố (Ví dụ: "Sử dụng @Version để Optimistic
+Lock" hoặc "Sử dụng Pessimistic Write Lock để khóa dòng dữ liệu")
+Thiết kế các bước: Vẽ sơ đồ luồng (Flowchart) hoặc gạch đầu dòng tuần tự các bước từ lúc bắt đầu Transaction đến khi kết thúc
+Input của bài toán gồm productId và quantity từ nhiều người dùng gửi đồng thời, output mong đợi là nếu còn hàng thì tạo đơn
+ và trừ kho, nếu hết hàng thì trả về thông báo “Hết hàng” mà không xảy ra bán lố; để giải quyết vấn đề concurrency, sử dụng Pessimistic
+ Write Lock để khóa bản ghi sản phẩm khi bắt đầu transaction, đảm bảo tại một thời điểm chỉ một transaction được cập nhật tồn kho; luồng xử lý gồm: bắt đầu
+  transaction → khóa product → kiểm tra tồn kho → nếu đủ thì trừ stock và tạo order → commit, nếu có lỗi thì rollback và trả về thông báo “Hệ thống đang bận,
+   vui lòng thử lại”.

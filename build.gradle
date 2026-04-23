@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.example'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Hibernate
+    implementation 'org.hibernate:hibernate-core:5.6.15.Final'
+
+    // MySQL
+    implementation 'mysql:mysql-connector-java:8.0.33'
+
+    // JPA Annotation
+    implementation 'jakarta.persistence:jakarta.persistence-api:2.2.3'
+
+    // Log SQL
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+}
